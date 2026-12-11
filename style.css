@@ -1,12 +1,12 @@
 :root {
   --bg: #070a07;
   --bg-grad: radial-gradient(ellipse at 50% 0%, #101810 0%, #070a07 72%);
-  --surface: rgba(12, 17, 12, 0.78);
-  --surface-2: rgba(18, 25, 18, 0.76);
-  --surface-hover: rgba(31, 43, 31, 0.84);
-  --border: #283a28;
-  --text: #eaf2ea;
-  --text-muted: #93a893;
+  --surface: rgba(11, 16, 11, 0.86);
+  --surface-2: rgba(18, 26, 18, 0.84);
+  --surface-hover: rgba(31, 43, 31, 0.9);
+  --border: #314731;
+  --text: #eef5ee;
+  --text-muted: #9eb39e;
   --accent: #5cd669;
   --accent-hover: #47c055;
   --accent-text: #061308;
@@ -25,8 +25,8 @@
 [data-theme="light"] {
   --bg: #ebefe8;
   --bg-grad: none;
-  --surface: rgba(255, 255, 255, 0.78);
-  --surface-2: rgba(226, 232, 223, 0.75);
+  --surface: rgba(255, 255, 255, 0.88);
+  --surface-2: rgba(226, 232, 223, 0.86);
   --surface-hover: rgba(210, 220, 206, 0.85);
   --border: #bcc7b8;
   --text: #121a12;
@@ -278,7 +278,7 @@ body.mock-active .tactical-bg-canvas {
 /* ── Setup View ───────────────────────────────────────────────────────────── */
 .view-setup {
   flex: 1;
-  padding: 26px 16px 40px;
+  padding: 20px 16px 40px;
   display: flex;
   justify-content: center;
 }
@@ -780,29 +780,32 @@ body.mock-active .tactical-bg-canvas {
 /* ── Primary Start Button ─────────────────────────────────────────────────── */
 .start-btn {
   width: 100%;
-  border: 1px solid var(--accent);
+  border: 1.5px solid var(--accent);
   border-radius: var(--radius-sm);
-  padding: 14px 20px;
-  background: var(--accent-soft);
-  color: var(--accent);
+  padding: 15px 20px;
+  background: var(--accent);
+  color: var(--accent-text);
   font-family: var(--font-mono);
-  font-size: 0.98rem;
+  font-size: 1rem;
+  font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: background 0.12s, border-color 0.12s, color 0.12s, opacity 0.12s;
+  transition: background 0.12s, border-color 0.12s, color 0.12s, opacity 0.12s, box-shadow 0.12s;
 }
 
 .start-btn:hover:not(:disabled) {
-  background: var(--accent);
-  color: var(--accent-text);
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  box-shadow: 0 0 22px rgba(92, 214, 105, 0.22);
 }
 
 .start-btn:disabled {
-  opacity: 0.38;
+  opacity: 0.65;
   border-color: var(--border);
-  background: var(--surface-2);
+  background: var(--surface);
   color: var(--text-muted);
+  font-weight: 400;
   cursor: not-allowed;
 }
 
@@ -1113,6 +1116,17 @@ body.mock-active .tactical-bg-canvas {
   min-width: 96px;
   border-color: var(--accent);
   color: var(--accent);
+}
+
+.view-mock.timer-hidden .stage-timer,
+.view-mock.timer-hidden .mock-total-time,
+.view-mock.timer-hidden .mock-progress-track {
+  display: none;
+}
+
+.ctrl-active {
+  border-color: var(--amber);
+  color: var(--amber);
 }
 
 .ctrl-danger:hover {

@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=14" />
+  <link rel="stylesheet" href="style.css?v=15" />
 </head>
 <body>
   <canvas id="tacticalBgCanvas" class="tactical-bg-canvas" aria-hidden="true"></canvas>
@@ -66,6 +66,10 @@
     <!-- SETUP SCREEN -->
     <main class="view view-setup" id="viewSetup">
       <div class="setup-container">
+        <button class="start-btn start-btn-top" id="btnStartMock" type="button" disabled>
+          Start Mock Test
+        </button>
+
         <div class="card">
           <div class="card-head">
             <div>
@@ -234,16 +238,16 @@
               <input type="checkbox" id="chkReadyCountdown" checked />
               <span>3s Get Ready</span>
             </label>
+            <label class="toggle-chip">
+              <input type="checkbox" id="chkHideTimer" />
+              <span>Hide timer</span>
+            </label>
             <label class="toggle-chip hidden" id="wrapGrayscale">
               <input type="checkbox" id="chkGrayscale" checked />
               <span>B&W TAT filter</span>
             </label>
           </div>
         </div>
-
-        <button class="start-btn" id="btnStartMock" type="button" disabled>
-          Start Mock Test
-        </button>
       </div>
     </main>
 
@@ -313,6 +317,7 @@
         <button class="ctrl-btn ctrl-primary" id="btnPauseResume" type="button" title="Pause / Resume (Space)">Hold</button>
         <button class="ctrl-btn" id="btnNextItem" type="button" title="Next (Right Arrow)">Next →</button>
         <button class="ctrl-btn" id="btnMockMute" type="button" title="Mute / Unmute (M)">Audio: On</button>
+        <button class="ctrl-btn" id="btnToggleTimer" type="button" title="Show / Hide Timer (T)">Timer: On</button>
         <button class="ctrl-btn ctrl-danger" id="btnExitMock" type="button" title="End Test (Esc)">Abort</button>
       </div>
     </section>
@@ -341,6 +346,6 @@
 
   <!-- Tesseract.js v5 for client-side OCR (image to text) -->
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
-  <script src="app.js?v=14"></script>
+  <script src="app.js?v=15"></script>
 </body>
 </html>

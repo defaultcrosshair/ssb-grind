@@ -32,6 +32,7 @@
       readyCountdown: true,
       blankSlide: true,
       grayscale: true,
+      hideTimer: false,
       sound: true,
       theme: 'dark'
     }
@@ -126,6 +127,7 @@
 
     chkShuffle: document.getElementById('chkShuffle'),
     chkReadyCountdown: document.getElementById('chkReadyCountdown'),
+    chkHideTimer: document.getElementById('chkHideTimer'),
     wrapGrayscale: document.getElementById('wrapGrayscale'),
     chkGrayscale: document.getElementById('chkGrayscale'),
     btnStartMock: document.getElementById('btnStartMock'),
@@ -156,6 +158,7 @@
     btnPauseResume: document.getElementById('btnPauseResume'),
     btnNextItem: document.getElementById('btnNextItem'),
     btnMockMute: document.getElementById('btnMockMute'),
+    btnToggleTimer: document.getElementById('btnToggleTimer'),
     btnExitMock: document.getElementById('btnExitMock'),
 
     doneTitle: document.getElementById('doneTitle'),
@@ -527,6 +530,20 @@
     if (rebuildTacticalBg) rebuildTacticalBg();
   }
 
+  function applyTimerVisibilityUI() {
+    const hidden = Boolean(state.options.hideTimer);
+    el.viewMock.classList.toggle('timer-hidden', hidden);
+    el.chkHideTimer.checked = hidden;
+    el.btnToggleTimer.textContent = hidden ? 'Timer: Hidden' : 'Timer: On';
+    el.btnToggleTimer.classList.toggle('ctrl-active', hidden);
+  }
+
+  function toggleHideTimer() {
+    state.options.hideTimer = !state.options.hideTimer;
+    saveState();
+    applyTimerVisibilityUI();
+  }
+
   function renderPresets() {
     const presets =
       state.mode === 'wat'
@@ -676,6 +693,7 @@
     el.chkReadyCountdown.checked = state.options.readyCountdown;
     el.chkBlankSlide.checked = state.options.blankSlide;
     el.chkGrayscale.checked = state.options.grayscale;
+    applyTimerVisibilityUI();
 
     updateCountsAndCta();
   }
@@ -1172,6 +1190,7 @@
     el.mockModeBadge.textContent = session.mode.toUpperCase();
     el.btnPauseResume.textContent = 'Hold';
     el.tatFrame.classList.toggle('grayscale', state.options.grayscale);
+    applyTimerVisibilityUI();
     switchView('mock');
 
     if (state.options.readyCountdown) {
@@ -1665,6 +1684,11 @@
       state.options.readyCountdown = el.chkReadyCountdown.checked;
       saveState();
     });
+    el.chkHideTimer.addEventListener('change', () => {
+      state.options.hideTimer = el.chkHideTimer.checked;
+      saveState();
+      applyTimerVisibilityUI();
+    });
     el.chkBlankSlide.addEventListener('change', () => {
       state.options.blankSlide = el.chkBlankSlide.checked;
       saveState();
@@ -1678,6 +1702,7 @@
     // Mock controls
     el.btnStartMock.addEventListener('click', startMock);
     el.btnPauseResume.addEventListener('click', togglePause);
+    el.btnToggleTimer.addEventListener('click', toggleHideTimer);
     el.btnNextItem.addEventListener('click', () => {
       if (!session.active) return;
       advanceStep();
@@ -1711,6 +1736,8 @@
         stepBack();
       } else if (e.key === 'm' || e.key === 'M') {
         toggleSound();
+      } else if (e.key === 't' || e.key === 'T') {
+        toggleHideTimer();
       } else if (e.key === 'Escape') {
         finishMock(false);
       }
