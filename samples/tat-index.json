@@ -1,0 +1,74 @@
+[
+  {
+    "id": "set-01",
+    "label": "Set 1 (12 slides)",
+    "count": 12,
+    "file": "samples/tat-set-01.json"
+  },
+  {
+    "id": "set-02",
+    "label": "Set 2 (12 slides)",
+    "count": 12,
+    "file": "samples/tat-set-02.json"
+  },
+  {
+    "id": "set-03",
+    "label": "Set 3 (12 slides)",
+    "count": 12,
+    "file": "samples/tat-set-03.json"
+  },
+  {
+    "id": "set-04",
+    "label": "Set 4 (12 slides)",
+    "count": 12,
+    "file": "samples/tat-set-04.json"
+  },
+  {
+    "id": "set-05",
+    "label": "Set 5 (11 slides)",
+    "count": 11,
+    "file": "samples/tat-set-05.json"
+  },
+  {
+    "id": "set-06",
+    "label": "Set 6 (11 slides)",
+    "count": 11,
+    "file": "samples/tat-set-06.json"
+  },
+  {
+    "id": "set-07",
+    "label": "Set 7 (11 slides)",
+    "count": 11,
+    "file": "samples/tat-set-07.json"
+  },
+  {
+    "id": "set-08",
+    "label": "Set 8 (11 slides)",
+    "count": 11,
+    "file": "samples/tat-set-08.json"
+  },
+  {
+    "id": "set-09",
+    "label": "Set 9 (11 slides)",
+    "count": 11,
+    "file": "samples/tat-set-09.json"
+  },
+  {
+    "id": "set-10",
+    "label": "Set 10 (11 slides)",
+    "count": 11,
+    "file": "samples/tat-set-10.json"
+  },
+  {
+    "id": "set-11",
+    "label": "Set 11 (11 slides)",
+    "count": 11,
+    "file": "samples/tat-set-11.json"
+  },
+  {
+    "id": "set-12",
+    "label": "Set 12 (11 slides)",
+    "count": 11,
+    "file": "samples/tat-set-12.json"
+  }
+]

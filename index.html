@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SSB Grind — WAT · SRT · TAT Practice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=14" />
+</head>
+<body>
+  <canvas id="tacticalBgCanvas" class="tactical-bg-canvas" aria-hidden="true"></canvas>
+  <div class="app-shell">
+    <!-- TOP BAR (Hidden during active mock for zero distraction) -->
+    <header class="topbar" id="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span class="brand-name">SSB GRIND</span>
+      </div>
+
+      <nav class="mode-tabs" role="tablist" aria-label="SSB Test Mode">
+        <button class="mode-tab active" data-mode="wat" role="tab" aria-selected="true">WAT</button>
+        <button class="mode-tab" data-mode="srt" role="tab" aria-selected="false">SRT</button>
+        <button class="mode-tab" data-mode="tat" role="tab" aria-selected="false">TAT</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <a class="github-link" id="linkGithub" href="https://github.com/defaultcrosshair/ssb-grind" target="_blank" rel="noopener noreferrer" title="GitHub: @defaultcrosshair" aria-label="GitHub repository">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+          <span class="github-handle">@defaultcrosshair</span>
+        </a>
+        <button class="icon-btn" id="btnSoundToggle" title="Toggle transition beep" aria-label="Toggle sound">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="iconSoundOn">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="iconSoundOff" class="hidden">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+        <button class="icon-btn" id="btnThemeToggle" title="Toggle light/dark theme" aria-label="Toggle theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="iconSun">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="iconMoon" class="hidden">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- SETUP SCREEN -->
+    <main class="view view-setup" id="viewSetup">
+      <div class="setup-container">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h1 class="card-title" id="setupTitle">Word Association Test</h1>
+              <p class="card-subtitle" id="setupSubtitle">Words flash one by one. Write the first thought that comes to mind.</p>
+            </div>
+            <span class="count-pill" id="itemCountPill">0 words</span>
+          </div>
+
+          <!-- WAT / SRT TEXT + OCR INPUT PANEL -->
+          <div id="textInputSection">
+            <div class="ocr-dropzone" id="ocrDropzone" tabindex="0" role="button" aria-label="Upload picture to extract text">
+              <input type="file" id="ocrFileInput" accept="image/*" multiple hidden />
+              <div class="ocr-dropzone-content" id="ocrDropContent">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                  <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                  <polyline points="21 15 16 10 5 21"></polyline>
+                </svg>
+                <span><strong>Drop or paste image (Ctrl+V)</strong> — OCR extract</span>
+              </div>
+              <div class="ocr-progress hidden" id="ocrProgress">
+                <div class="ocr-progress-bar">
+                  <div class="ocr-progress-fill" id="ocrProgressFill"></div>
+                </div>
+                <span class="ocr-progress-text" id="ocrProgressText">Reading image...</span>
+              </div>
+            </div>
+
+            <div class="textarea-wrap">
+              <textarea
+                id="itemsTextarea"
+                class="items-textarea"
+                rows="9"
+                spellcheck="false"
+                placeholder="Type or paste words here (one per line or comma-separated)..."></textarea>
+            </div>
+
+            <div class="quick-actions">
+              <div class="quick-actions-left">
+                <button class="pill-btn danger-ghost" id="btnClearItems" type="button">Clear</button>
+              </div>
+              <button class="pill-btn hidden" id="btnToggleRawOcr" type="button">Raw OCR</button>
+            </div>
+
+            <div class="raw-ocr-box hidden" id="rawOcrBox">
+              <div class="raw-ocr-header">
+                <span>Raw OCR Output</span>
+                <button class="pill-btn" id="btnReparseRaw" type="button">Re-parse into list</button>
+              </div>
+              <textarea id="rawOcrTextarea" class="raw-ocr-textarea" rows="4" spellcheck="false"></textarea>
+            </div>
+
+            <!-- Separate Preloaded Sample Section (WAT & SRT) -->
+            <div class="preloaded-section">
+              <div class="preloaded-head">No input handy? Load preloaded field pack</div>
+
+              <div class="inline-sample-group" id="watSampleGroup">
+                <select id="watSampleSelect" class="pill-select" aria-label="WAT sample set">
+                  <option value="random-60">Random 60 (Real)</option>
+                  <option value="all">All Words</option>
+                </select>
+                <button class="pill-btn sample-load-btn" id="btnLoadSample" type="button">Load Sample Set</button>
+              </div>
+
+              <div class="sample-bar hidden" id="srtCandidateBar">
+                <div class="candidate-pills" id="srtCandidatePills">
+                  <button type="button" class="pill-btn candidate-pill" data-candidate="male">Male</button>
+                  <button type="button" class="pill-btn candidate-pill" data-candidate="female">Female</button>
+                  <button type="button" class="pill-btn candidate-pill" data-candidate="service">Service Entry</button>
+                  <button type="button" class="pill-btn candidate-pill" data-candidate="general">New / Mixed</button>
+                </div>
+                <div class="inline-sample-group">
+                  <select id="srtSampleSelect" class="pill-select" aria-label="SRT sample set">
+                    <option value="random-60">Random 60 (Real)</option>
+                    <option value="all">All Situations</option>
+                  </select>
+                  <button class="pill-btn sample-load-btn" id="btnLoadSrtSample" type="button">Load Sample Set</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAT IMAGE UPLOAD PANEL -->
+          <div id="tatInputSection" class="hidden">
+            <div class="ocr-dropzone tat-dropzone" id="tatDropzone" tabindex="0" role="button" aria-label="Upload TAT pictures">
+              <input type="file" id="tatFileInput" accept="image/*" multiple hidden />
+              <div class="ocr-dropzone-content">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="17 8 12 3 7 8"></polyline>
+                  <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                <span><strong>Drop or select TAT plates</strong> (JPG, PNG, WebP)</span>
+              </div>
+            </div>
+
+            <div class="tat-grid" id="tatGrid"></div>
+
+            <div class="quick-actions">
+              <div class="quick-actions-left">
+                <button class="pill-btn danger-ghost" id="btnClearTat" type="button">Clear All</button>
+              </div>
+              <label class="toggle-chip">
+                <input type="checkbox" id="chkBlankSlide" checked />
+                <span>Blank 12th slide</span>
+              </label>
+            </div>
+
+            <!-- Separate Preloaded Sample Section (TAT) -->
+            <div class="preloaded-section">
+              <div class="preloaded-head">No plates handy? Load preloaded archive set</div>
+              <div class="inline-sample-group">
+                <select id="tatSampleSelect" class="pill-select" aria-label="TAT sample set">
+                  <option value="">Loading sets...</option>
+                </select>
+                <button class="pill-btn sample-load-btn" id="btnLoadSampleTat" type="button">Load Sample Set</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TIMING & OPTIONS CARD -->
+        <div class="card timing-card">
+          <div class="timing-row" id="timingWatSrt">
+            <div class="timing-control">
+              <span class="timing-label" id="perItemLabel">Seconds / word</span>
+              <div class="stepper">
+                <button type="button" class="stepper-btn" id="btnTimeMinus" aria-label="Decrease seconds">−</button>
+                <span class="stepper-val" id="valItemSeconds">15s</span>
+                <button type="button" class="stepper-btn" id="btnTimePlus" aria-label="Increase seconds">+</button>
+              </div>
+            </div>
+            <div class="preset-group" id="presetGroup"></div>
+          </div>
+
+          <div class="timing-row hidden" id="timingTat">
+            <div class="timing-control">
+              <span class="timing-label">Observe</span>
+              <div class="stepper">
+                <button type="button" class="stepper-btn" id="btnTatObsMinus">−</button>
+                <span class="stepper-val" id="valTatObserve">30s</span>
+                <button type="button" class="stepper-btn" id="btnTatObsPlus">+</button>
+              </div>
+            </div>
+            <div class="timing-control">
+              <span class="timing-label">Write Story</span>
+              <div class="stepper">
+                <button type="button" class="stepper-btn" id="btnTatWriteMinus">−</button>
+                <span class="stepper-val" id="valTatWrite">4m 00s</span>
+                <button type="button" class="stepper-btn" id="btnTatWritePlus">+</button>
+              </div>
+            </div>
+            <div class="preset-group">
+              <button type="button" class="preset-btn" data-tat-preset="30,240">Real (30s / 4m)</button>
+              <button type="button" class="preset-btn" data-tat-preset="30,0">Flash Only (30s)</button>
+            </div>
+          </div>
+
+          <div class="options-row">
+            <label class="toggle-chip">
+              <input type="checkbox" id="chkShuffle" />
+              <span>Shuffle order</span>
+            </label>
+            <label class="toggle-chip">
+              <input type="checkbox" id="chkReadyCountdown" checked />
+              <span>3s Get Ready</span>
+            </label>
+            <label class="toggle-chip hidden" id="wrapGrayscale">
+              <input type="checkbox" id="chkGrayscale" checked />
+              <span>B&W TAT filter</span>
+            </label>
+          </div>
+        </div>
+
+        <button class="start-btn" id="btnStartMock" type="button" disabled>
+          Start Mock Test
+        </button>
+      </div>
+    </main>
+
+    <!-- ACTIVE MOCK SCREEN -->
+    <section class="view view-mock hidden" id="viewMock" aria-live="polite">
+      <div class="uav-ladder uav-ladder-l" aria-hidden="true"></div>
+      <div class="uav-ladder uav-ladder-r" aria-hidden="true"></div>
+      <div class="mock-progress-track">
+        <div class="mock-progress-fill" id="mockProgressFill"></div>
+      </div>
+
+      <div class="mock-header">
+        <div class="mock-meta">
+          <span class="mock-badge" id="mockModeBadge">WAT</span>
+          <span class="mock-counter" id="mockCounter">1 / 15</span>
+        </div>
+        <div class="mock-total-time" id="mockTotalRemaining">Total 03:45</div>
+      </div>
+
+      <div class="mock-stage" id="mockStage">
+        <!-- Get Ready Overlay -->
+        <div class="stage-ready hidden" id="stageReady">
+          <span class="ready-label">STANDBY</span>
+          <span class="ready-number" id="readyNumber">3</span>
+        </div>
+
+        <!-- WAT Display -->
+        <div class="stage-wat hidden" id="stageWat">
+          <div class="wat-word" id="watWord">COURAGE</div>
+        </div>
+
+        <!-- SRT Display -->
+        <div class="stage-srt hidden" id="stageSrt">
+          <div class="srt-card">
+            <span class="srt-index" id="srtIndex">SITUATION 01</span>
+            <p class="srt-text" id="srtText"></p>
+          </div>
+        </div>
+
+        <!-- TAT Display -->
+        <div class="stage-tat hidden" id="stageTat">
+          <div class="tat-phase-pill" id="tatPhasePill">OBSERVE PICTURE</div>
+          <div class="tat-frame" id="tatFrame">
+            <img id="tatStageImg" alt="TAT Stimulus Slide" />
+            <div class="tat-blank-card hidden" id="tatBlankCard">
+              <span class="tat-blank-title">BLANK SLIDE</span>
+              <span class="tat-blank-sub">Imagine any picture and write a complete story.</span>
+            </div>
+            <div class="tat-write-overlay hidden" id="tatWriteOverlay">
+              <span class="tat-write-title">WRITE YOUR STORY</span>
+              <span class="tat-write-sub">Describe what led up to the scene, what is happening, and the outcome.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Countdown Timer Display -->
+        <div class="stage-timer" id="stageTimer">
+          <span class="timer-digits" id="timerDigits">00:15</span>
+          <div class="item-bar-track">
+            <div class="item-bar-fill" id="itemBarFill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mock-controls">
+        <button class="ctrl-btn" id="btnPrevItem" type="button" title="Previous (Left Arrow)">← Prev</button>
+        <button class="ctrl-btn ctrl-primary" id="btnPauseResume" type="button" title="Pause / Resume (Space)">Hold</button>
+        <button class="ctrl-btn" id="btnNextItem" type="button" title="Next (Right Arrow)">Next →</button>
+        <button class="ctrl-btn" id="btnMockMute" type="button" title="Mute / Unmute (M)">Audio: On</button>
+        <button class="ctrl-btn ctrl-danger" id="btnExitMock" type="button" title="End Test (Esc)">Abort</button>
+      </div>
+    </section>
+
+    <!-- COMPLETE / SUMMARY SCREEN -->
+    <section class="view view-done hidden" id="viewDone">
+      <div class="done-card">
+        <div class="done-check">✓</div>
+        <h2 class="done-title" id="doneTitle">Session Complete</h2>
+        <p class="done-stats" id="doneStats">15 words completed in 3m 45s</p>
+
+        <div class="done-actions">
+          <button class="start-btn" id="btnRunAgain" type="button">Practice Again</button>
+          <button class="pill-btn done-edit-btn" id="btnBackSetup" type="button">Back to Setup</button>
+        </div>
+
+        <details class="review-details" id="reviewDetails">
+          <summary>Review presented items</summary>
+          <div class="review-list" id="reviewList"></div>
+        </details>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <!-- Tesseract.js v5 for client-side OCR (image to text) -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="app.js?v=14"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "ssb-psych",
+  "version": "1.0.0",
+  "description": "Minimalist SSB Psychology Test Practice (WAT, SRT, TAT) with OCR image text extraction",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  }
+}
