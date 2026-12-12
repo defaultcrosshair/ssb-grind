@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=15" />
+  <link rel="stylesheet" href="style.css?v=16" />
 </head>
 <body>
   <canvas id="tacticalBgCanvas" class="tactical-bg-canvas" aria-hidden="true"></canvas>
@@ -125,7 +125,7 @@
 
             <!-- Separate Preloaded Sample Section (WAT & SRT) -->
             <div class="preloaded-section">
-              <div class="preloaded-head">No input handy? Load preloaded field pack</div>
+              <div class="preloaded-head">No words handy? Load a sample set</div>
 
               <div class="inline-sample-group" id="watSampleGroup">
                 <select id="watSampleSelect" class="pill-select" aria-label="WAT sample set">
@@ -163,7 +163,7 @@
                   <polyline points="17 8 12 3 7 8"></polyline>
                   <line x1="12" y1="3" x2="12" y2="15"></line>
                 </svg>
-                <span><strong>Drop or select TAT plates</strong> (JPG, PNG, WebP)</span>
+                <span><strong>Drop or select TAT pictures</strong> (JPG, PNG, WebP)</span>
               </div>
             </div>
 
@@ -181,7 +181,7 @@
 
             <!-- Separate Preloaded Sample Section (TAT) -->
             <div class="preloaded-section">
-              <div class="preloaded-head">No plates handy? Load preloaded archive set</div>
+              <div class="preloaded-head">No pictures handy? Load a sample set</div>
               <div class="inline-sample-group">
                 <select id="tatSampleSelect" class="pill-select" aria-label="TAT sample set">
                   <option value="">Loading sets...</option>
@@ -270,7 +270,7 @@
       <div class="mock-stage" id="mockStage">
         <!-- Get Ready Overlay -->
         <div class="stage-ready hidden" id="stageReady">
-          <span class="ready-label">STANDBY</span>
+          <span class="ready-label">GET READY</span>
           <span class="ready-number" id="readyNumber">3</span>
         </div>
 
@@ -314,11 +314,11 @@
 
       <div class="mock-controls">
         <button class="ctrl-btn" id="btnPrevItem" type="button" title="Previous (Left Arrow)">← Prev</button>
-        <button class="ctrl-btn ctrl-primary" id="btnPauseResume" type="button" title="Pause / Resume (Space)">Hold</button>
+        <button class="ctrl-btn ctrl-primary" id="btnPauseResume" type="button" title="Pause / Resume (Space)">Pause</button>
         <button class="ctrl-btn" id="btnNextItem" type="button" title="Next (Right Arrow)">Next →</button>
         <button class="ctrl-btn" id="btnMockMute" type="button" title="Mute / Unmute (M)">Audio: On</button>
         <button class="ctrl-btn" id="btnToggleTimer" type="button" title="Show / Hide Timer (T)">Timer: On</button>
-        <button class="ctrl-btn ctrl-danger" id="btnExitMock" type="button" title="End Test (Esc)">Abort</button>
+        <button class="ctrl-btn ctrl-danger" id="btnExitMock" type="button" title="End Test (Esc)">End</button>
       </div>
     </section>
 
@@ -346,6 +346,6 @@
 
   <!-- Tesseract.js v5 for client-side OCR (image to text) -->
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
-  <script src="app.js?v=15"></script>
+  <script src="app.js?v=16"></script>
 </body>
 </html>

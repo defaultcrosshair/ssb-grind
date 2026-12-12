@@ -654,21 +654,21 @@
     el.wrapGrayscale.classList.toggle('hidden', !isTat);
 
     if (state.mode === 'wat') {
-      el.setupTitle.textContent = 'WORD ASSOCIATION TEST (WAT)';
-      el.setupSubtitle.textContent = 'FEED TARGET WORDS VIA INPUT OR IMAGE OCR. FLASHES ON TIMED INTERVAL.';
-      el.itemsTextarea.placeholder = 'ENTER TARGET WORDS (ONE PER LINE OR COMMA-SEPARATED)...\ne.g.\nCOURAGE\nLEADER\nRESPONSIBILITY';
+      el.setupTitle.textContent = 'Word Association Test (WAT)';
+      el.setupSubtitle.textContent = 'Type, paste, or extract words from an image. Words flash one by one.';
+      el.itemsTextarea.placeholder = 'Type or paste words here (one per line or comma-separated)...\ne.g.\nCOURAGE\nLEADER\nRESPONSIBILITY';
       el.itemsTextarea.value = state.watText;
-      el.perItemLabel.textContent = 'Interval / word';
+      el.perItemLabel.textContent = 'Seconds / word';
       el.valItemSeconds.textContent = `${state.timing.watSec}s`;
       renderRawOcrBox('wat');
       renderPresets();
       ensureWatBank();
     } else if (state.mode === 'srt') {
-      el.setupTitle.textContent = 'SITUATION REACTION TEST (SRT)';
-      el.setupSubtitle.textContent = 'ENTER OR SCAN SITUATIONS, OR LOAD PRELOADED ENTRY PACK BELOW.';
-      el.itemsTextarea.placeholder = 'ENTER SITUATIONS (ONE PER LINE OR NUMBERED 1., 2.)...\ne.g.\n1. He was late for an interview when...\n2. His friend fell ill before the trek...';
+      el.setupTitle.textContent = 'Situation Reaction Test (SRT)';
+      el.setupSubtitle.textContent = 'Type or scan situations from an image, or load a sample set below.';
+      el.itemsTextarea.placeholder = 'Type or paste situations (one per line or numbered 1., 2.)...\ne.g.\n1. He was late for an interview when...\n2. His friend fell ill before the trek...';
       el.itemsTextarea.value = state.srtText;
-      el.perItemLabel.textContent = 'Interval / sit';
+      el.perItemLabel.textContent = 'Seconds / situation';
       el.valItemSeconds.textContent = `${state.timing.srtSec}s`;
       el.srtCandidatePills.forEach((pill) => {
         pill.classList.toggle('active', pill.dataset.candidate === state.srtCandidate);
@@ -677,8 +677,8 @@
       renderPresets();
       ensureSrtBank().then(() => renderSrtSetOptions());
     } else {
-      el.setupTitle.textContent = 'THEMATIC APPERCEPTION TEST (TAT)';
-      el.setupSubtitle.textContent = 'LOAD STIMULUS PLATES OR ARCHIVE SET. OBSERVE WINDOW FOLLOWED BY BLACKOUT.';
+      el.setupTitle.textContent = 'Thematic Apperception Test (TAT)';
+      el.setupSubtitle.textContent = 'Drop your own pictures or load a sample set. Each flashes to observe, then hides to write.';
       el.valTatObserve.textContent = `${state.timing.tatObserveSec}s`;
       el.valTatWrite.textContent = state.timing.tatWriteSec === 0 ? 'Off' : formatDurationLabel(state.timing.tatWriteSec);
       el.tatPresetBtns.forEach((btn) => {
@@ -1188,7 +1188,7 @@
     session.lastDisplayedSec = -1;
 
     el.mockModeBadge.textContent = session.mode.toUpperCase();
-    el.btnPauseResume.textContent = 'Hold';
+    el.btnPauseResume.textContent = 'Pause';
     el.tatFrame.classList.toggle('grayscale', state.options.grayscale);
     applyTimerVisibilityUI();
     switchView('mock');
@@ -1381,7 +1381,7 @@
     session.paused = !session.paused;
     if (!session.paused) {
       session.targetEndMs = performance.now() + session.remainingMs;
-      el.btnPauseResume.textContent = 'Hold';
+      el.btnPauseResume.textContent = 'Pause';
     } else {
       el.btnPauseResume.textContent = 'Resume';
     }
